@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Um jogador é um navegador: a chave fica no localStorage e aqui só o resumo dela.
+model Player {
+  id        String   @id @default(cuid())
+  name      String
+  nameKey   String   @unique
+  keyHash   String   @unique
+  createdAt DateTime @default(now())
+  scores    Score[]
+}
+
+/// Uma corrida conferida. Os números vêm da corrida refeita no servidor, nunca do navegador.
+model Score {
+  id        String   @id @default(cuid())
+  runId     String   @unique
+  playerId  String
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  days      Int
+  passed    Int
+  distance  Int
+  crashes   Int
+  engine    Int
+  createdAt DateTime @default(now())
+
+  @@index([days(sort: Desc), passed(sort: Desc), distance(sort: Desc)])
+  @@index([createdAt])
+  @@index([playerId])
+}

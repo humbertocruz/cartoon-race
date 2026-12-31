@@ -1,0 +1,163 @@
+:root{color-scheme:dark;--wine:#4a1220;--deep:#2e0a14;--cream:#f8efdc;--soft:#dcbfae;--red:#e8503f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--cream);font:500 17px/1.45 "Saira Condensed","Arial Narrow",sans-serif;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#view{position:relative;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#toast{position:absolute;top:7%;left:0;right:0;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s;padding:0 16px}
+#toast.on{opacity:1}
+#toast span{display:inline-block;background:var(--wine);padding:6px 18px 8px;border-radius:6px}
+#toast b{display:block;font-size:clamp(26px,4.5vw,40px);line-height:1.05;font-weight:800}
+#card{position:absolute;inset:0;display:grid;place-items:center start;padding:20px clamp(20px,6vw,80px);background:linear-gradient(90deg,rgba(46,10,20,.88),rgba(46,10,20,.5) 60%,rgba(46,10,20,.1))}
+#card[hidden]{display:none}
+#card>div{max-width:440px}
+h1{margin:0;font-size:clamp(46px,9vw,84px);line-height:.95;font-weight:800;transform:skewX(-9deg);transform-origin:left bottom}
+#card p{margin:12px 0 0;font-size:19px;line-height:1.35}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:18px 0 22px;align-items:center}
+dt{display:flex;gap:4px}dd{margin:0;color:var(--soft)}
+kbd{font:600 16px/1 inherit;font-family:inherit;min-width:30px;padding:6px 8px;text-align:center;border-radius:5px;background:var(--cream);color:var(--deep)}
+button{font:800 22px/1 "Saira Condensed","Arial Narrow",sans-serif;color:#fff;background:#c93527;border:0;border-radius:6px;min-height:48px;padding:12px 28px;cursor:pointer}
+button:hover{background:#d8402f}button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+#dash{background:var(--wine);padding:10px clamp(16px,4vw,48px) 12px;display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;gap:4px clamp(16px,4vw,48px);align-items:center}
+.n{font-weight:800;font-size:clamp(32px,5vw,58px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.n small{font-size:.42em;font-weight:600;color:var(--soft);margin-left:4px}
+.l{font-size:15px;line-height:1.2;color:var(--soft);white-space:nowrap}
+#speed{font-variant-numeric:tabular-nums}
+#met.n{color:#ffd98a}
+#bar{position:relative;display:flex;height:16px;border-radius:4px;overflow:hidden;margin:8px 0 5px}
+#mark{position:absolute;top:0;bottom:0;left:0;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 2px var(--deep)}
+/* controles em ícones, na lateral direita */
+#btns{position:absolute;z-index:2;top:80px;right:14px;display:grid;gap:8px}
+#btns button{position:relative;width:50px;height:50px;min-height:0;padding:0;display:grid;place-items:center;border-radius:8px;background:var(--wine);color:var(--cream)}
+#btns button:hover{background:#5f1b2b}
+#btns svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#btns .f{fill:currentColor;stroke:none}#btns .no,#btns .off .yes{display:none}#btns .off .no{display:inline}#btns .off{color:var(--soft)}
+#btns b{position:absolute;right:4px;bottom:4px;width:19px;height:19px;display:grid;place-items:center;border-radius:5px;background:#ffd98a;color:var(--deep);font-size:15px;line-height:1}
+button:disabled{opacity:.6;cursor:wait}
+#touch{display:none}
+@media(pointer:coarse){
+ #touch.on{display:flex;position:absolute;left:14px;right:14px;bottom:14px;gap:10px}
+ #touch button{flex:1;height:76px;background:rgba(74,18,32,.72);touch-action:none}#touch .b{flex:.8}
+ .keys{display:none}
+}
+@media(pointer:fine){.taps{display:none}}
+@media(max-width:900px){#dash{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px 14px}#day{grid-column:1/-1;grid-row:2}}
+
+@media(max-height:480px){dl{margin:10px 0 12px}h1{font-size:44px}#card p{font-size:16px;margin-top:6px}}
+#toast i{font-style:normal}
+.taps{margin-bottom:20px!important}
+[hidden]{display:none!important}
+/* cartão em duas colunas: chamada e ranking */
+#card{grid-template-columns:minmax(0,440px) minmax(0,360px);justify-content:space-between;justify-items:stretch;gap:24px clamp(24px,6vw,90px);padding-right:max(84px,6vw);overflow:auto;background:linear-gradient(90deg,rgba(46,10,20,.88),rgba(46,10,20,.5) 55%,rgba(46,10,20,.45))}
+#send{margin-top:18px}
+#send label{display:block;color:var(--soft);margin-bottom:6px}
+#send>div{display:flex;gap:8px}
+#nick{flex:1;font:600 22px/1 inherit;font-family:inherit;color:var(--deep);background:var(--cream);border:0;border-radius:6px;min-height:48px;padding:0 14px;user-select:text;-webkit-user-select:text}
+#nick:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+#sendgo{padding:12px 20px}
+#sendnote:not(:empty){color:#ffd98a}
+#result+.keys{margin-top:18px}
+#rank{background:rgba(46,10,20,.82);border-radius:8px;padding:14px 18px 16px;align-self:center}
+#rank [role=tablist]{display:flex;gap:4px;margin:0 -6px 8px}
+#rank [role=tab]{flex:1;font-size:20px;font-weight:600;min-height:44px;padding:8px;background:transparent;color:var(--soft)}
+#rank [role=tab][aria-selected=true]{background:var(--wine);color:var(--cream);font-weight:800}
+#board{list-style:none;margin:0;padding:0}
+#board li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:5px 0;font-variant-numeric:tabular-nums}
+#board b{font-weight:800;color:#ffd98a}
+#board .who{font-weight:600;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#board .pts{color:var(--soft);font-size:16px}
+#board .me .who{color:#ffd98a}
+#boardnote{margin:4px 0 0!important;font-size:17px!important;color:var(--soft)}
+#boardnote:empty{display:none}
+@media(max-width:760px){#card{grid-template-columns:minmax(0,1fr);align-content:start;background:rgba(46,10,20,.8)}#rank{align-self:start}}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+#end,.saving #go{background:var(--wine)}
+#end:hover,.saving #go:hover{background:#5f1b2b}
+.saving .keys,.saving .taps{display:none}
+.saving .acts{margin-top:18px}
+#send label{color:var(--cream);font-size:19px;font-weight:600}
+#how{color:#ffd98a}
+.n#gear{text-align:center}
+#revs{height:5px;border-radius:3px;margin:1px 0 3px;min-width:44px;background:linear-gradient(90deg,#ffd98a calc(var(--r,0)*100%),var(--deep) 0)}
+#revs.red{background:#ff4b3a}
+/* rádio */
+#radio{position:absolute;z-index:2;top:14px;right:14px;display:flex;align-items:center;gap:4px;padding:4px;border-radius:8px;background:var(--wine)}
+#radio button{min-height:44px;width:44px;padding:0;font-size:28px;background:transparent}#radio button:hover{background:#5f1b2b}
+#radio div{width:136px;text-align:center;line-height:1.15}#radio small{display:block;color:var(--soft);font-size:14px}#radio span{display:block;font-weight:800;font-size:18px;white-space:nowrap}
+/* fim do dia: próxima fase */
+#stage{position:absolute;z-index:1;left:0;right:0;top:10px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;-webkit-text-stroke:6px var(--deep);paint-order:stroke fill}
+#stage small,#stage i{display:block;font-size:clamp(17px,2vw,24px);line-height:1.15;font-weight:800;font-style:normal}
+#stage b{display:block;font-size:clamp(44px,6.5vw,78px);line-height:.95;font-weight:800;color:#ffd98a;-webkit-text-stroke-width:9px;transform:skewX(-9deg)}
+#stage.on{animation:stage 3.4s ease-out forwards}
+#view:has(#card:not([hidden])) #stage{display:none}
+@keyframes stage{0%{opacity:0;visibility:visible;transform:translateY(-30px) scale(.7)}8%{opacity:1;transform:translateY(0) scale(1.06)}13%{transform:scale(1)}80%{opacity:1;transform:none}100%{opacity:0;visibility:hidden;transform:translateY(-30px)}}
+@media(prefers-reduced-motion:reduce){@keyframes stage{0%,90%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}}
+/* derrapagem: qual seta apertar agora */
+#skid{position:absolute;z-index:1;left:50%;bottom:16px;transform:translateX(-50%);display:none;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-radius:8px;background:var(--wine);pointer-events:none}
+#skid.on{display:flex}#skid span{font-weight:800;font-size:20px}
+#skid b{width:44px;height:40px;display:grid;place-items:center;border-radius:6px;font-size:26px;background:var(--deep);opacity:.55}
+#skid b.now{background:#ffd98a;color:var(--deep);opacity:1}#skid b.done{opacity:.25}
+#touch button.hint{background:#ffd98a;color:var(--deep)}
+#gearpad{display:none}
+@media(pointer:coarse){#skid{bottom:104px}.manual #skid{bottom:166px}#touch{flex-wrap:wrap}.manual #gearpad{display:flex;flex-basis:100%;gap:10px}#touch #gearpad button{height:52px;font-size:20px}}
+@media(max-width:760px){#card{padding-top:76px;padding-right:80px}#toast,#stage{top:76px}}
+@media(max-height:780px) and (min-width:761px){dl{gap:1px 14px;margin:6px 0 8px}kbd{padding:3px 7px}#ride{gap:2px}}
+/* cor do carro */
+.acts{align-items:center}
+#ride{display:flex;flex-direction:column;gap:6px;flex:0 1 306px;min-width:0}
+#cars{display:flex;align-items:stretch;border-radius:8px;overflow:hidden;background:var(--wine)}
+#cars button{width:44px;padding:0;font-size:28px;background:transparent}#cars button:hover{background:#5f1b2b}
+#cars #look{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left}#shot{position:static;flex:none;width:104px;height:52px}#model{display:block;font-size:18px;line-height:1.1}#look small{display:block;margin-top:3px;font-size:15px;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:2px}
+#done{display:none}
+/* garagem: só o carro, que gira arrastando */
+.garage #card{display:block;padding:0;background:none;cursor:grab;touch-action:none;overflow:hidden}.garage #card:active{cursor:grabbing}
+.garage #rank,.garage #btns,.garage #radio,.garage #intro>:not(.acts),.garage #go,.garage #end,.garage #shot,.garage #look small{display:none!important}
+.garage #card>div{position:absolute;inset:auto 0 14px;max-width:none;display:grid;place-items:center;pointer-events:none}.garage .acts{margin:0;pointer-events:auto}
+.garage #ride{flex:none;width:min(330px,calc(100vw - 24px));padding:10px;border-radius:12px;background:rgba(46,10,20,.86)}.garage #look{justify-content:center;text-align:center;pointer-events:none}.garage #model{font-size:22px}.garage #done{display:block}
+#colors,#tints{display:flex}
+#colors button,#tints button{flex:1 1 0;height:44px;min-height:0;padding:0;background:none;display:grid;place-items:center}
+#colors button::before,#tints button::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--c);border:2px solid var(--deep)}
+#colors button:hover::before,#tints button:hover::before{transform:scale(1.12)}
+#colors [aria-checked=true]::before,#tints [aria-checked=true]::before{box-shadow:0 0 0 3px var(--cream)}
+/* celular deitado: pouca altura, então os ícones vão para o alto e o painel fica em uma linha */
+@media(max-height:480px){
+ #btns{top:14px;right:264px;grid-template-columns:repeat(4,auto)}
+ #dash{grid-template-columns:auto auto auto minmax(0,1fr) auto;gap:0 22px;padding:5px 20px 6px}#day{grid-column:auto;grid-row:auto}.n{font-size:28px}#bar{height:12px;margin:4px 0}
+ #card{padding-top:76px}#card>div{max-width:none}#toast{top:70px}#stage{top:66px}
+ #touch.on{bottom:10px}#touch button{height:64px}#touch #gearpad button{height:44px;min-height:0}#skid,.manual #skid{bottom:auto;top:70px}
+}
+@media(max-height:480px){.garage #card>div{inset:0 14px 0 auto}}
+/* logo no alto, à esquerda: maior no menu, menor durante a corrida */
+#logo{position:absolute;z-index:2;top:12px;left:clamp(8px,1.2vw,18px);width:150px;height:auto;pointer-events:none}
+h1.brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:761px) and (min-height:481px){#view:has(#card:not([hidden])) #logo{width:228px;left:clamp(12px,5vw,64px)}#card{padding-top:150px}}
+@media(max-height:780px) and (min-width:761px) and (min-height:481px){#view:has(#card:not([hidden])) #logo{width:186px}#card{padding-top:116px}h1{font-size:56px}}
+@media(max-width:760px){#logo{top:10px;width:110px}}
+@media(max-height:480px){#logo{top:9px;width:108px}}
+@media(max-width:385px){#radio div{width:102px}}
+@media(max-width:339px){#logo{width:88px}}
+/* abertura: arte inteira enquanto o jogo carrega; some sozinha mesmo se o script falhar */
+#splash{position:fixed;inset:0;z-index:10;display:grid;place-items:center;overflow:hidden;background:#02022b;cursor:pointer;animation:splash .5s 9s forwards}
+#splash.off{animation:splash .5s forwards;pointer-events:none}
+#splash img{width:min(100vw,133.4dvh);height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 7%,#000 95%,transparent) intersect,linear-gradient(transparent,#000 5%,#000 95%,transparent)}
+@keyframes splash{to{opacity:0;visibility:hidden}}
+/* garagem: abas Carro e Rodas */
+#tabs,#wheels,#tints{display:none}.garage #tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}#tabs button{min-height:38px;padding:4px;font-size:18px;background:transparent;color:var(--soft)}#tabs [aria-pressed=true]{background:var(--cream);color:var(--deep)}
+.garage .rims #cars,.garage .rims #colors{display:none}.garage .rims #tints{display:flex}.garage .rims #wheels{display:flex;align-items:center;border-radius:8px;overflow:hidden;background:var(--wine)}
+#wheels button{width:44px;min-height:52px;padding:0;font-size:28px;background:transparent}#wheels button:hover{background:#5f1b2b}#rim{flex:1;text-align:center;font-size:22px;font-weight:800}
+/* painel de estilo da garagem, só para teste (game/style-lab.js) */
+#lab{display:none}
+.garage #lab{display:block;position:absolute;z-index:3;top:14px;right:14px;width:290px;max-height:calc(100% - 28px);overflow:auto;border-radius:12px;background:rgba(46,10,20,.9);font-size:16px}
+#lab summary{padding:12px 14px;font-weight:800;font-size:18px;cursor:pointer}
+#lab .body{display:grid;gap:9px;padding:0 14px 14px}
+#lab button{min-height:36px;padding:6px 10px;font-size:16px;background:var(--wine)}#lab button:hover{background:#5f1b2b}#lab [aria-pressed=true]{background:var(--cream);color:var(--deep)}#lab [aria-pressed=true]:hover{background:#fff}
+#lab .sets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#lab label,#lab .pick>span{font-weight:600}#lab input{display:block;width:100%;height:24px;margin:2px 0 0;accent-color:#ffd98a}
+#lab label small{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;font-weight:500;line-height:1.1}
+#lab .pick>div{display:flex;gap:6px;margin-top:4px}#lab .pick button{flex:1;padding:6px 4px}
+#lab .dot::before{content:"";display:block;width:20px;height:20px;margin:auto;border-radius:50%;background:var(--c);border:2px solid var(--soft)}
+#lab p{margin:0;color:#ffd98a;line-height:1.25;user-select:text;-webkit-user-select:text}
+/* no celular o painel aberto ocupa o lugar do seletor de carros, para não cobrir o carro; fechado, o seletor volta */
+@media(max-width:760px),(max-height:480px){#lab summary{padding:10px 14px}#lab .sets{grid-template-columns:repeat(4,1fr)}#lab .sets button{padding:6px 2px}.garage:has(#lab[open]) #card>div{display:none}
+.garage #lab{width:auto}.garage #lab[open]{top:auto;bottom:12px;left:12px;right:12px;max-height:42%}}
+@media(max-height:480px){.garage #lab[open]{inset:12px 12px 12px auto;width:330px;max-height:none}}
