@@ -55,8 +55,8 @@ function showroom(on) {
   garage = on; if (!on) tab(false); view.garage(on); $('view').classList.toggle('garage', on); if (!on) view.photo($('shot'));
   $(on ? 'done' : 'look').focus({ preventScroll: true });
 }
-// Painel de estilo: só no teste local, ou com #estilo no endereço. Quem joga no site não vê.
-if (process.env.NODE_ENV !== 'production' || location.hash === '#estilo') (await import('./style-lab.js')).createLab($('view'), view, store);
+// Estilo dos carros: aparece na garagem, para qualquer jogador.
+(await import('./style-lab.js')).createLab($('view'), view, store);
 $('look').addEventListener('click', () => showroom(true)); $('done').addEventListener('click', () => showroom(false));
 $('card').addEventListener('pointerdown', e => { if (garage && !e.target.closest('button')) { grab = [e.clientX, e.clientY]; $('card').setPointerCapture(e.pointerId); } });
 $('card').addEventListener('pointermove', e => { if (!grab) return; view.turn((e.clientX - grab[0]) * .009, (e.clientY - grab[1]) * .006); grab = [e.clientX, e.clientY]; });
