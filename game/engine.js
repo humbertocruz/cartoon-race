@@ -1,4 +1,4 @@
-// CarToon Racing: regras do jogo, sem tela, som nem teclado.
+// CarToon Race: regras do jogo, sem tela, som nem teclado.
 // O estado é JSON puro, então serve igual no navegador, em testes e em React Native.
 // Distâncias em metros, velocidades em m/s. x vai de -1 (borda esquerda) a 1 (borda direita).
 

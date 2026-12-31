@@ -7,7 +7,7 @@ export default function Page() {
       <div id="splash" aria-hidden="true"><img src="/logo-abertura.webp" width={1344} height={1008} alt="" fetchPriority="high" /></div>
       <main id="view">
         <canvas id="c" aria-label="Pista de corrida vista de trás do carro" />
-        <img id="logo" src="/logo.webp" width={600} height={306} alt="CarToon Racing" />
+        <img id="logo" src="/logo.webp" width={600} height={364} alt="CarToon Race" />
         <div id="toast" role="status"><span><b /><i /></span></div>
         <div id="stage" role="status"><small /><b /><i /></div>
         <div id="skid" aria-hidden="true"><span>Derrapou!</span><b /><b /></div>
@@ -24,7 +24,7 @@ export default function Page() {
         </div>
         <section id="card">
           <div id="intro">
-            <h1 id="title" className="brand">CarToon Racing</h1>
+            <h1 id="title" className="brand">CarToon Race</h1>
             <p id="text">Ultrapasse 45 carros antes de o dia acabar. Bater custa velocidade, e devagar você é ultrapassado e perde a contagem.</p>
             <p id="how">Para entrar no ranking, termine a corrida ou pause e escolha “Encerrar e salvar”.</p>
             <div id="result" hidden>

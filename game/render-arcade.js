@@ -291,9 +291,9 @@ export async function createRenderer(canvas, { calm = false, onThunder = () => {
   const scenery = await createScenery({ scene, toon, INK, offAt, upAt, slopeAt, tiltAt });
   // placas de seta e outdoors
   const board = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return flat('#fff', { map: t }); };
-  const signs = [['CARTOON RACING', '#ff2233', '#fff6d0'], ['ACELERA!', '#ffd21f', '#2a1040'], ['›››', '#1479ff', '#ffffff'], ['FÔLEGO', '#18c27a', '#ffffff']].map(([text, bg, fg]) => board(512, 192, (g, w, h) => {
+  const signs = [['CARTOON RACE', '#ff2233', '#fff6d0'], ['ACELERA!', '#ffd21f', '#2a1040'], ['›››', '#1479ff', '#ffffff'], ['FÔLEGO', '#18c27a', '#ffffff']].map(([text, bg, fg]) => board(512, 192, (g, w, h) => {
     g.fillStyle = bg; g.fillRect(0, 0, w, h); g.lineWidth = 18; g.strokeStyle = INK; g.strokeRect(9, 9, w - 18, h - 18);
-    g.fillStyle = fg; g.font = `italic 900 ${text.length < 5 ? 170 : text.length > 12 ? 68 : 82}px "Saira Condensed", Impact, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, h / 2 + 4);
+    g.fillStyle = fg; g.font = `italic 900 ${text.length < 5 ? 170 : text.length > 12 ? 68 : 82}px "Saira Condensed", Impact, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, h / 2 + 4, w - 48);
   }));
   const panelGeo = new THREE.BoxGeometry(6.4, 2.4, 0.35), edge = toon('#8a4a2a');
   for (let i = 0; i < 8; i++) {
