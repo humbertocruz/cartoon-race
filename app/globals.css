@@ -136,6 +136,12 @@ h1.brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(
 @media(max-height:480px){#logo{top:9px;width:94px}}
 @media(max-width:385px){#radio div{width:102px}}
 @media(max-width:339px){#logo{width:78px}}
+/* quadro da corrida, à esquerda, abaixo do logo; some quando o menu está aberto */
+#info{position:absolute;z-index:2;top:104px;left:clamp(8px,1.2vw,18px);display:grid;grid-template-columns:1fr;gap:6px;width:130px;margin:0;padding:0;pointer-events:none;font-variant-numeric:tabular-nums}
+#info>div{padding:7px 12px 8px;border-radius:10px;background:rgba(46,10,20,.82)}#info dt{color:var(--soft);font-size:14px;font-weight:600;line-height:1.1}
+#info dd{margin:0;color:var(--cream);font-size:28px;font-weight:800;line-height:1.05}#info .sub{color:var(--soft);font-size:15px;font-weight:600}#info .new dd{color:#ffd98a}
+#view:has(#card:not([hidden])) #info{display:none}
+@media(max-width:760px),(max-height:480px){#info{top:72px;width:92px;gap:4px}#info>div{padding:5px 8px 6px}#info dt{font-size:12px}#info dd{font-size:20px}#info .sub{font-size:12px}#info .more{display:none}}
 /* abertura: arte inteira enquanto o jogo carrega; some sozinha mesmo se o script falhar */
 #splash{position:fixed;inset:0;z-index:10;display:grid;place-items:center;overflow:hidden;background:#02022b;cursor:pointer;animation:splash .5s 9s forwards}
 #splash.off{animation:splash .5s forwards;pointer-events:none}

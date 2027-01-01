@@ -8,6 +8,12 @@ export default function Page() {
       <main id="view">
         <canvas id="c" aria-label="Pista de corrida vista de trás do carro" />
         <img id="logo" src="/logo.webp" width={600} height={364} alt="CarToon Race" />
+        <dl id="info" aria-label="Informações da corrida">
+          <div><dt>Fase</dt><dd id="lv">1</dd><dd className="sub" id="lvname">Manhã</dd></div>
+          <div id="rec"><dt>Recorde</dt><dd id="reclv">Fase 1</dd><dd className="sub" id="reckm">0,0 km</dd></div>
+          <div className="more"><dt>Ultrapassados</dt><dd id="passes">0</dd></div>
+          <div className="more"><dt>Sem bater</dt><dd id="clean">0</dd></div>
+        </dl>
         <div id="toast" role="status"><span><b /><i /></span></div>
         <div id="stage" role="status"><small /><b /><i /></div>
         <div id="skid" aria-hidden="true"><span>Derrapou!</span><b /><b /></div>

@@ -114,7 +114,7 @@ function play() {
   sound.start(); radio.start(); shift = 0;
   if (mode !== 'pause') {
     run = ranking.takeRun(); recorder = createRecorder(); left = 0; // sem conexão, vale só para o recorde local
-    game = createGame(run ? run.seed : seed()); hold = LIGHTS; light = ''; $('toast').classList.remove('on');
+    game = createGame(run ? run.seed : seed()); crashes = since = 0; hold = LIGHTS; light = ''; $('toast').classList.remove('on');
   }
   mode = 'race'; radio.duck(false); $('stage').classList.remove('on'); ranking.hideResult(); held.clear(); $('card').hidden = true; $('touch').classList.add('on'); $('go').blur();
 }
@@ -149,8 +149,18 @@ function handle(e) {
 
 $('bar').insertAdjacentHTML('afterbegin', PHASES.map((p, i) => `<div style="background:${['#7fae3f', '#eef3f4', '#ff9a5c', '#4a6fb0', '#15101f', '#8d929b', '#ffd0b0'][i]};flex:${(PHASES[i + 1]?.at ?? 1) - p.at}"></div>`).join(''));
 const put = (id, v) => { const el = $(id); if (el.textContent !== v) el.textContent = v; };
+// Quadro da esquerda. "Sem bater" conta os carros ultrapassados desde a última batida.
+let crashes = 0, since = 0;
+function info(t) {
+  if (game.crashes !== crashes) { crashes = game.crashes; since = game.total; }
+  const record = mode === 'race' && !!best && game.dist > best.dist, top = !best || record ? game : best;
+  put('lv', String(game.day)); put('lvname', phaseAt(t).name);
+  put('reclv', `Fase ${Math.max(top.day, best?.day ?? 1)}`); put('reckm', record ? 'novo recorde!' : `${km(top.dist)} km`); $('rec').classList.toggle('new', record);
+  put('passes', String(Math.max(0, game.total))); put('clean', String(Math.max(0, game.total - since)));
+}
 function panel() {
   const t = Math.min(1, game.clock / CFG.dayLength);
+  info(t);
   put('speed', String(Math.round(game.v * 3.6))); put('km', km(game.dist));
   const revs = revsOf(game); put('gear', String(game.gear)); $('revs').style.setProperty('--r', revs.toFixed(3)); $('revs').classList.toggle('red', manual && revs > .93 && game.gear < 6);
   put('met', game.met ? `+${game.passed - game.quota}` : String(game.quota - game.passed)); put('metl', game.met ? 'cota cumprida' : 'carros a passar');
