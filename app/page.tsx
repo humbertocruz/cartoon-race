@@ -21,6 +21,7 @@ export default function Page() {
           <button id="prev" aria-label="Música anterior">‹</button>
           <div><small>Rádio</small><span id="song" aria-live="polite" /></div>
           <button id="next" aria-label="Próxima música">›</button>
+          <button id="wide" type="button" aria-pressed="true">3D</button>
         </div>
         <div id="touch">
           <div id="gearpad"><button data-g="-1" aria-label="Reduzir a marcha">Marcha −</button><button data-g="1" aria-label="Subir a marcha">Marcha +</button></div>

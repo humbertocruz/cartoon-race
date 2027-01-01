@@ -1,4 +1,5 @@
 // Rádio do carro: o piloto escolhe a música, e no fim dela a próxima entra por cima, sem silêncio.
+import { surround } from './surround.js';
 const $ = id => document.getElementById(id);
 export const SONGS = [
   { name: 'Brisa do Litoral', file: 'brisa-do-litoral' },
@@ -18,12 +19,27 @@ export function createRadio(store) {
     const share = k === live ? Math.sin(mix * Math.PI / 2) : Math.cos(mix * Math.PI / 2);
     d.volume = Math.max(0, Math.min(1, VOLUME * (low ? 0.35 : 1) * share)); d.muted = muted;
   });
+  // Surround: a música passa pelo Web Audio. Só ligamos isso depois que o navegador libera o som (num clique),
+  // porque um tocador ligado a um contexto parado ficaria mudo.
+  let wide = store.get('surround') !== 'off', ac = null, setWide = null, wiring = false;
+  function wire() {
+    const AC = globalThis.AudioContext || globalThis.webkitAudioContext; if (!AC) return;
+    if (setWide) { if (ac.state !== 'running') ac.resume(); return; }
+    if (!wide || wiring) return;
+    ac ??= new AC(); wiring = true;
+    ac.resume().then(() => {
+      const bus = ac.createGain(); for (const d of decks) ac.createMediaElementSource(d).connect(bus);
+      setWide = surround(ac, bus); setWide(wide);
+    }).catch(() => {}).finally(() => { wiring = false; });
+  }
+  const shown = () => { const b = $('wide'), text = wide ? 'Surround ligado' : 'Surround desligado'; b.setAttribute('aria-pressed', String(wide)); b.title = text; b.setAttribute('aria-label', text); };
   const src = k => `/music/${SONGS[k].file}.mp3`;
   const label = () => { $('song').textContent = SONGS[i] ? SONGS[i].name : 'Desligado'; };
   const load = (d, k) => { if (!d.src.endsWith(src(k))) d.src = src(k); };
   const go = d => d.play().catch(() => { /* o navegador só deixa tocar depois de um clique */ });
   function tune() {
     label(); if (!awake) return;
+    wire();
     if (fading) { fading = false; mix = 1; decks[1 - live].pause(); }
     if (!SONGS[i]) return decks[live].pause();
     load(decks[live], i); level(); go(decks[live]);
@@ -54,6 +70,7 @@ export function createRadio(store) {
   $('prev').addEventListener('click', e => { e.currentTarget.blur(); next(-1); });
   $('next').addEventListener('click', e => { e.currentTarget.blur(); next(1); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) decks.forEach(d => d.pause()); else if (awake) tune(); });
-  label();
-  return { next, start() { if (awake && !decks[live].paused) return; awake = true; unlock(); tune(); }, mute(m) { muted = m; level(); }, duck(on) { low = on; level(); } };
+  $('wide').addEventListener('click', e => { e.currentTarget.blur(); wide = !wide; store.set('surround', wide ? 'on' : 'off'); shown(); wire(); setWide?.(wide); });
+  label(); shown();
+  return { next, start() { wire(); if (awake && !decks[live].paused) return; awake = true; unlock(); tune(); }, mute(m) { muted = m; level(); }, duck(on) { low = on; level(); } };
 }

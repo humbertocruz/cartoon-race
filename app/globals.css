@@ -84,6 +84,7 @@ button:disabled{opacity:.6;cursor:wait}
 #radio{position:absolute;z-index:2;top:14px;right:14px;display:flex;align-items:center;gap:4px;padding:4px;border-radius:8px;background:var(--wine)}
 #radio button{min-height:44px;width:44px;padding:0;font-size:28px;background:transparent}#radio button:hover{background:#5f1b2b}
 #radio div{width:136px;text-align:center;line-height:1.15}#radio small{display:block;color:var(--soft);font-size:14px}#radio span{display:block;font-weight:800;font-size:18px;white-space:nowrap}
+#radio #wide{font-size:18px;color:var(--soft)}#radio #wide[aria-pressed=true]{background:var(--cream);color:var(--deep)}
 /* fim do dia: próxima fase */
 #stage{position:absolute;z-index:1;left:0;right:0;top:10px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;-webkit-text-stroke:6px var(--deep);paint-order:stroke fill}
 #stage small,#stage i{display:block;font-size:clamp(17px,2vw,24px);line-height:1.15;font-weight:800;font-style:normal}
@@ -121,7 +122,7 @@ button:disabled{opacity:.6;cursor:wait}
 #colors [aria-checked=true]::before,#tints [aria-checked=true]::before{box-shadow:0 0 0 3px var(--cream)}
 /* celular deitado: pouca altura, então os ícones vão para o alto e o painel fica em uma linha */
 @media(max-height:480px){
- #btns{top:14px;right:264px;grid-template-columns:repeat(4,auto)}
+ #btns{top:14px;right:312px;grid-template-columns:repeat(4,auto)}
  #dash{grid-template-columns:auto auto auto minmax(0,1fr) auto;gap:0 22px;padding:5px 20px 6px}#day{grid-column:auto;grid-row:auto}.n{font-size:28px}#bar{height:12px;margin:4px 0}
  #card{padding-top:76px}#card>div{max-width:none}#toast{top:70px}#stage{top:66px}
  #touch.on{bottom:10px}#touch button{height:64px}#touch #gearpad button{height:44px;min-height:0}#skid,.manual #skid{bottom:auto;top:70px}
@@ -157,7 +158,7 @@ h1.brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(
  #view:not(.garage) #ride{flex:1 1 100%}#view:not(.garage) #colors{display:none}#view:not(.garage) #shot{width:80px;height:40px}#view:not(.garage) #cars button{width:44px}#view:not(.garage) #cars #look{gap:8px;min-height:48px;padding:2px;justify-content:center}#view:not(.garage) #look small{margin:0}
  #morehow,#morerank{display:block}#more{margin-top:8px;flex-wrap:wrap}#more #install{flex-basis:100%}#more button{flex:1;min-height:38px;padding:6px;font-size:18px;background:var(--wine)}#more [aria-expanded=true]{background:var(--cream);color:var(--deep)}
  #view:not(.garage) #send{margin:0 0 8px}
- #radio{top:8px;right:8px;padding:2px;gap:0}#radio button{width:34px;min-height:38px;font-size:24px}#radio div{width:108px}#radio small{display:none}#radio span{font-size:16px}
+ #radio{top:8px;right:8px;padding:2px;gap:0}#radio button{width:34px;min-height:38px;font-size:24px}#radio div{width:104px}#radio #wide{font-size:16px}#radio small{display:none}#radio span{font-size:16px}
  #btns{top:56px;right:8px;grid-auto-flow:column;grid-template-columns:none;gap:6px}#btns button{width:42px;height:42px}#btns svg{width:23px;height:23px}
  #view:has(#card:not([hidden])) #pause{display:none}
  #view:has(#card[hidden]) #radio,#view:has(#card[hidden]) #btns>:not(#pause){display:none}
@@ -170,7 +171,7 @@ h1.brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(
 @media(max-height:480px){
  #view:not(.garage) #card{left:auto;right:8px;width:min(430px,calc(100% - 16px));max-height:calc(100% - 60px)}
  #view:not(.garage) .show-rank #ride{display:none}
- #btns{top:8px;right:202px}#view:has(#card[hidden]) #btns{right:8px}
+ #btns{top:8px;right:234px}#view:has(#card[hidden]) #btns{right:8px}
  #dash{padding:3px 18px 4px}#day{align-self:center}#touch button{height:56px}
 }
 /* abertura: arte inteira enquanto o jogo carrega; some sozinha mesmo se o script falhar */
