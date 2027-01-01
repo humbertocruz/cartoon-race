@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(url), title: 'CarToon Race', description,
   openGraph: { title: 'CarToon Race', description, locale: 'pt_BR', type: 'website' },
   twitter: { card: 'summary_large_image' },
+  appleWebApp: { capable: true, title: 'CarToon Race', statusBarStyle: 'black' },
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#4a1220' };
 

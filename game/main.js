@@ -94,7 +94,13 @@ function stage(day, quota, bonus) {
   el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); $('toast').classList.remove('on');
 }
 function gears(on) { manual = on; store.set('cambio', on ? 'manual' : 'auto'); icon('box', on ? 'Câmbio manual (G)' : 'Câmbio automático (G)', true); $('box').querySelector('b').textContent = on ? 'M' : 'A'; $('view').classList.toggle('manual', on); }
+// No celular o menu é pequeno: "Como jogar" e "Ranking" abrem só quando pedidos, um de cada vez.
+function more(which) {
+  for (const k of ['how', 'rank']) { const on = k === which && !$('card').classList.contains('show-' + k); $('card').classList.toggle('show-' + k, on); $('more' + k).setAttribute('aria-expanded', on); }
+}
+$('morehow').addEventListener('click', () => more('how')); $('morerank').addEventListener('click', () => more('rank'));
 function card(title, text, button) {
+  more(); $('card').dataset.mode = mode;
   $('how').hidden = mode !== 'demo'; $('end').hidden = mode !== 'pause';
   $('title').className = ''; $('title').textContent = title; $('text').textContent = text; $('go').textContent = button;
   $('best').textContent = best ? `Seu recorde: ${km(best.dist)} km, dia ${best.day}.` : '';
@@ -116,7 +122,7 @@ function play() {
     run = ranking.takeRun(); recorder = createRecorder(); left = 0; // sem conexão, vale só para o recorde local
     game = createGame(run ? run.seed : seed()); crashes = since = 0; hold = LIGHTS; light = ''; $('toast').classList.remove('on');
   }
-  mode = 'race'; radio.duck(false); $('stage').classList.remove('on'); ranking.hideResult(); held.clear(); $('card').hidden = true; $('touch').classList.add('on'); $('go').blur();
+  mode = 'race'; radio.duck(false); $('stage').classList.remove('on'); ranking.hideResult(); held.clear(); more(); $('card').hidden = true; $('touch').classList.add('on'); $('go').blur();
 }
 function pause() {
   if (mode !== 'race') return;

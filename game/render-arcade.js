@@ -210,8 +210,15 @@ export async function createRenderer(canvas, { calm = false, onThunder = () => {
     const tiles = [[], []]; for (let ring = 0; ring < 2; ring++) for (let i = 0; i < 48; i++) tiles[(i + ring) % 2].push(new THREE.RingGeometry(3.4 + ring * 0.32, 3.72 + ring * 0.32, 2, 1, i * Math.PI / 24, Math.PI / 24));
     tiles.forEach((list, i) => { const m = new THREE.Mesh(mergeGeometries(list), flat(i ? '#ffffff' : INK)); m.rotation.x = -Math.PI / 2; m.position.y = 0.01; stage.add(m); }); }
   let shown = null, turn = 0.7, tilt = 0.24, idle = 0;
+  // Cópia do carro parada e reta: sem a inclinação da curva, o freio ou a capotagem que estavam no desenho da pista.
+  function parked() {
+    const model = hero.clone(true), [body, shadow] = model.children; // na ordem em que makeCar os põe no carro
+    model.position.set(0, 0, 0); model.rotation.set(0, 0, 0); model.visible = true;
+    body.rotation.set(0, 0, 0); body.scale.set(shape.x, shape.y, shape.z); shadow.visible = true; shadow.position.y = 0.03;
+    return model;
+  }
   function garageFrame(dt) {
-    if (shown?.of !== hero) { if (shown) booth.remove(shown.model); const model = hero.clone(true); model.position.set(0, 0, 0); model.rotation.set(0, 0, 0); model.visible = true; booth.add(model); shown = { of: hero, model }; }
+    if (shown?.of !== hero) { if (shown) booth.remove(shown.model); const model = parked(); booth.add(model); shown = { of: hero, model }; }
     idle += dt; if (idle > 1.2 && !calm) turn += dt * 0.55;
     booth.background = hall; stage.visible = true;
     const far = W / H < 0.9 ? 13.5 : 10.5; boothCam.fov = W / H < 0.9 ? 40 : 30; boothCam.aspect = W / H;
@@ -222,8 +229,8 @@ export async function createRenderer(canvas, { calm = false, onThunder = () => {
   function photo(out) {
     if (shown) { booth.remove(shown.model); shown = null; }
     booth.background = wine; stage.visible = false; boothCam.fov = 16.5; boothCam.clearViewOffset();
-    const w = Math.min(out.width, canvas.width), h = Math.round(w * out.height / out.width), k = renderer.getPixelRatio(), model = hero.clone(true);
-    model.position.set(0, 0, 0); model.rotation.set(0, 0.62, 0); model.visible = true; booth.add(model);
+    const w = Math.min(out.width, canvas.width), h = Math.round(w * out.height / out.width), k = renderer.getPixelRatio(), model = parked();
+    model.rotation.y = 0.62; booth.add(model);
     boothCam.aspect = w / h; boothCam.position.set(0, 3.1, 10.2); boothCam.lookAt(0, 0.8, 0); boothCam.updateProjectionMatrix();
     renderer.setViewport(0, 0, w / k, h / k); renderer.setScissor(0, 0, w / k, h / k); renderer.setScissorTest(true);
     renderer.render(booth, boothCam);

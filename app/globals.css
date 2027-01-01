@@ -101,7 +101,7 @@ button:disabled{opacity:.6;cursor:wait}
 #gearpad{display:none}
 @media(pointer:coarse){#skid{bottom:104px}.manual #skid{bottom:166px}#touch{flex-wrap:wrap}.manual #gearpad{display:flex;flex-basis:100%;gap:10px}#touch #gearpad button{height:52px;font-size:20px}}
 @media(max-width:760px){#card{padding-top:76px;padding-right:80px}#toast,#stage{top:76px}}
-@media(max-height:780px) and (min-width:761px){dl{gap:1px 14px;margin:6px 0 8px}kbd{padding:3px 7px}#ride{gap:2px}}
+@media(max-height:940px) and (min-width:761px){dl{gap:1px 14px;margin:6px 0 8px}kbd{padding:3px 7px}#ride{gap:2px}#card{row-gap:8px}#more{margin-top:4px}#card p{margin-top:6px;font-size:17px}}
 /* cor do carro */
 .acts{align-items:center}
 #ride{display:flex;flex-direction:column;gap:6px;flex:0 1 306px;min-width:0}
@@ -111,7 +111,7 @@ button:disabled{opacity:.6;cursor:wait}
 #done{display:none}
 /* garagem: só o carro, que gira arrastando */
 .garage #card{display:block;padding:0;background:none;cursor:grab;touch-action:none;overflow:hidden}.garage #card:active{cursor:grabbing}
-.garage #rank,.garage #btns,.garage #radio,.garage #intro>:not(.acts),.garage #go,.garage #end,.garage #shot,.garage #look small{display:none!important}
+.garage #more,.garage #rank,.garage #btns,.garage #radio,.garage #intro>:not(.acts),.garage #go,.garage #end,.garage #shot,.garage #look small{display:none!important}
 .garage #card>div{position:absolute;inset:auto 0 14px;max-width:none;display:grid;place-items:center;pointer-events:none}.garage .acts{margin:0;pointer-events:auto}
 .garage #ride{flex:none;width:min(330px,calc(100vw - 24px));padding:10px;border-radius:12px;background:rgba(46,10,20,.86)}.garage #look{justify-content:center;text-align:center;pointer-events:none}.garage #model{font-size:22px}.garage #done{display:block}
 #colors,#tints{display:flex}
@@ -131,7 +131,7 @@ button:disabled{opacity:.6;cursor:wait}
 #logo{position:absolute;z-index:2;top:12px;left:clamp(8px,1.2vw,18px);width:130px;height:auto;pointer-events:none}
 h1.brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(min-width:761px) and (min-height:481px){#view:has(#card:not([hidden])) #logo{width:196px;left:clamp(12px,5vw,64px)}#card{padding-top:150px}}
-@media(max-height:780px) and (min-width:761px) and (min-height:481px){#view:has(#card:not([hidden])) #logo{width:160px}#card{padding-top:116px}h1{font-size:56px}}
+@media(max-height:940px) and (min-width:761px) and (min-height:481px){#view:has(#card:not([hidden])) #logo{width:160px}#card{padding-top:116px}h1{font-size:56px}}
 @media(max-width:760px){#logo{top:10px;width:96px}}
 @media(max-height:480px){#logo{top:9px;width:94px}}
 @media(max-width:385px){#radio div{width:102px}}
@@ -142,6 +142,37 @@ h1.brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(
 #info dd{margin:0;color:var(--cream);font-size:28px;font-weight:800;line-height:1.05}#info .sub{color:var(--soft);font-size:15px;font-weight:600}#info .new dd{color:#ffd98a}
 #view:has(#card:not([hidden])) #info{display:none}
 @media(max-width:760px),(max-height:480px){#info{top:72px;width:92px;gap:4px}#info>div{padding:5px 8px 6px}#info dt{font-size:12px}#info dd{font-size:20px}#info .sub{font-size:12px}#info .more{display:none}}
+/* celular: menu pequeno embaixo, para a corrida aparecer; durante a corrida, só o essencial */
+#more{display:flex;gap:8px;margin-top:10px}#morehow,#morerank{display:none}
+#install{min-height:38px;padding:6px 14px;font-size:18px;background:var(--wine)}#install:hover{background:#5f1b2b}
+@media(max-width:760px),(max-height:480px){
+ #view:not(.garage) #card{inset:auto 8px 8px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;max-height:calc(100% - 112px);padding:10px;border-radius:14px;background:rgba(46,10,20,.86)}
+ #view:not(.garage) #card>div{max-width:none;flex:none}#view:not(.garage) #card p{margin:0 0 8px;font-size:16px;line-height:1.25}
+ #view:not(.garage) h1{font-size:30px}#view:not(.garage) #result+.keys,#view:not(.garage) .keys,#view:not(.garage) .taps,#view:not(.garage) #how,#view:not(.garage) #best,#view:not(.garage) #rank{display:none}
+ #view:not(.garage) #intro:has(h1.brand) #text{display:none}
+ #view:not(.garage) .show-how #text,#view:not(.garage) .show-how #how,#view:not(.garage) .show-how .taps{display:block!important}
+ #view:not(.garage) .show-how #ride{display:none}#view:not(.garage) #card.show-rank #rank{display:block;flex:none;padding:8px 12px;background:var(--deep)}
+ #view:not(.garage) #card[data-mode=pause] #ride{display:none}
+ #view:not(.garage) .acts{gap:8px;margin:0;flex-wrap:wrap;align-items:stretch}#view:not(.garage) #go{flex:1}#view:not(.garage) #end{flex:1;padding:8px}
+ #view:not(.garage) #ride{flex:1 1 100%}#view:not(.garage) #colors{display:none}#view:not(.garage) #shot{width:80px;height:40px}#view:not(.garage) #cars button{width:44px}#view:not(.garage) #cars #look{gap:8px;min-height:48px;padding:2px;justify-content:center}#view:not(.garage) #look small{margin:0}
+ #morehow,#morerank{display:block}#more{margin-top:8px;flex-wrap:wrap}#more #install{flex-basis:100%}#more button{flex:1;min-height:38px;padding:6px;font-size:18px;background:var(--wine)}#more [aria-expanded=true]{background:var(--cream);color:var(--deep)}
+ #view:not(.garage) #send{margin:0 0 8px}
+ #radio{top:8px;right:8px;padding:2px;gap:0}#radio button{width:34px;min-height:38px;font-size:24px}#radio div{width:108px}#radio small{display:none}#radio span{font-size:16px}
+ #btns{top:56px;right:8px;grid-auto-flow:column;grid-template-columns:none;gap:6px}#btns button{width:42px;height:42px}#btns svg{width:23px;height:23px}
+ #view:has(#card:not([hidden])) #pause{display:none}
+ #view:has(#card[hidden]) #radio,#view:has(#card[hidden]) #btns>:not(#pause){display:none}
+ #view:has(#card[hidden]) #btns{top:8px}
+ #logo,#view:has(#card:not([hidden])) #logo{top:6px;left:8px;width:82px}
+ #info{top:60px;left:8px;width:auto;display:flex;gap:4px}#info>div{display:flex;align-items:baseline;gap:5px;padding:3px 8px}#info dd{font-size:16px}#info .sub{display:none}
+ #dash{padding:4px 14px 6px;gap:2px 14px}.n{font-size:22px}.l{font-size:11px}#revs{height:3px;margin:0}#day .l{display:none}#bar{height:6px;margin:1px 0 0}
+ #touch.on{left:8px;right:8px;bottom:8px;gap:8px}#touch button{height:68px}
+}
+@media(max-height:480px){
+ #view:not(.garage) #card{left:auto;right:8px;width:min(430px,calc(100% - 16px));max-height:calc(100% - 60px)}
+ #view:not(.garage) .show-rank #ride{display:none}
+ #btns{top:8px;right:202px}#view:has(#card[hidden]) #btns{right:8px}
+ #dash{padding:3px 18px 4px}#day{align-self:center}#touch button{height:56px}
+}
 /* abertura: arte inteira enquanto o jogo carrega; some sozinha mesmo se o script falhar */
 #splash{position:fixed;inset:0;z-index:10;display:grid;place-items:center;overflow:hidden;background:#02022b;cursor:pointer;animation:splash .5s 9s forwards}
 #splash.off{animation:splash .5s forwards;pointer-events:none}
