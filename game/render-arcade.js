@@ -1,5 +1,6 @@
 // Desenho "arcade" da corrida: 3D com cores chapadas, contornos e exagero de desenho animado.
 // Só lê o estado do jogo, nunca altera. Mesma interface do render3d.js.
+import { createLooks } from './looks.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -41,6 +42,7 @@ function palette(t) {
 
 export async function createRenderer(canvas, { calm = false, onThunder = () => {} } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  const looks = createLooks(renderer, { calm }); // desenho, massinha, papel ou bolhas
   let lite = false;
   const scene = new THREE.Scene(); scene.fog = new THREE.Fog('#000', 100, 340);
   const camera = new THREE.PerspectiveCamera(60, 1, 0.3, 900); scene.add(camera);
@@ -212,7 +214,8 @@ export async function createRenderer(canvas, { calm = false, onThunder = () => {
   let shown = null, turn = 0.7, tilt = 0.24, idle = 0;
   // Cópia do carro parada e reta: sem a inclinação da curva, o freio ou a capotagem que estavam no desenho da pista.
   function parked() {
-    const model = hero.clone(true), [body, shadow] = model.children; // na ordem em que makeCar os põe no carro
+    const model = hero.clone(true), at = part => model.children[hero.children.indexOf(part)]; // as rodas vêm antes na lista
+    const body = at(hero.userData.body), shadow = at(hero.userData.shadow);
     model.position.set(0, 0, 0); model.rotation.set(0, 0, 0); model.visible = true;
     body.rotation.set(0, 0, 0); body.scale.set(shape.x, shape.y, shape.z); shadow.visible = true; shadow.position.y = 0.03;
     return model;
@@ -224,7 +227,7 @@ export async function createRenderer(canvas, { calm = false, onThunder = () => {
     const far = W / H < 0.9 ? 13.5 : 10.5; boothCam.fov = W / H < 0.9 ? 40 : 30; boothCam.aspect = W / H;
     if (H < 420 && W > H) boothCam.setViewOffset(W, H, W * 0.18, 0, W, H); else boothCam.clearViewOffset(); // celular deitado: painel fica à direita
     boothCam.position.set(Math.sin(turn) * Math.cos(tilt) * far, 0.7 + Math.sin(tilt) * far, Math.cos(turn) * Math.cos(tilt) * far);
-    boothCam.lookAt(0, H < 420 && W > H ? 0.7 : 0.35, 0); boothCam.updateProjectionMatrix(); renderer.render(booth, boothCam);
+    boothCam.lookAt(0, H < 420 && W > H ? 0.7 : 0.35, 0); boothCam.updateProjectionMatrix(); looks.draw(booth, boothCam, lite);
   }
   function photo(out) {
     if (shown) { booth.remove(shown.model); shown = null; }
@@ -407,7 +410,7 @@ export async function createRenderer(canvas, { calm = false, onThunder = () => {
   return {
     resize,
     get lite() { return lite; },
-    paint: repaint, car: swapCar, wheels: rewheel, rims: hex => heroRim.color.set(hex), face: a => { turn = a; tilt = 0.12; idle = -2; }, photo, restyle,
+    paint: repaint, look: looks.set, car: swapCar, wheels: rewheel, rims: hex => heroRim.color.set(hex), face: a => { turn = a; tilt = 0.12; idle = -2; }, photo, restyle,
     garage(on) { open = on; idle = 9; turn = 0.7; tilt = 0.24; if (!on && shown) { booth.remove(shown.model); shown = null; } },
     turn(dx, dy) { idle = 0; turn -= dx; tilt = clamp(tilt + dy, 0.03, 1.2); },
     toggleLite() { lite = !lite; resize(); return lite; },
@@ -584,7 +587,7 @@ export async function createRenderer(canvas, { calm = false, onThunder = () => {
       for (const e of fleet.values()) lights.car(e.car, lit * 0.85, lit * 0.8);
       lights.end(lit);
       RU.uBeam.value = lit; RU.uCar.value = x;
-      renderer.render(scene, camera);
+      looks.draw(scene, camera, lite);
     },
   };
 }

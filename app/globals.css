@@ -193,8 +193,10 @@ h1.brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(
 #lab label,#lab .pick>span{font-weight:600}#lab input{display:block;width:100%;height:24px;margin:2px 0 0;accent-color:#ffd98a}
 #lab label small{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;font-weight:500;line-height:1.1}
 #lab .pick>div{display:flex;gap:6px;margin-top:4px}#lab .pick button{flex:1;padding:6px 4px}
+#lab .pick>.looks{display:grid;grid-template-columns:1fr 1fr}
+#lab .toon{display:contents}#lab .toon[hidden]{display:none}
 #lab .dot::before{content:"";display:block;width:20px;height:20px;margin:auto;border-radius:50%;background:var(--c);border:2px solid var(--soft)}
 /* no celular o painel aberto ocupa o lugar do seletor de carros, para não cobrir o carro; fechado, o seletor volta */
-@media(max-width:760px),(max-height:480px){#lab summary{padding:10px 14px}#lab .sets{grid-template-columns:repeat(4,1fr)}#lab .sets button{padding:6px 2px}.garage:has(#lab[open]) #card>div{display:none}
+@media(max-width:760px),(max-height:480px){#lab summary{padding:10px 14px}#lab .sets{grid-template-columns:repeat(4,1fr)}#lab .sets button{padding:6px 2px}#lab .pick>.looks{grid-template-columns:repeat(4,1fr)}#lab .looks button{padding:6px 1px;font-size:15px}.garage:has(#lab[open]) #card>div{display:none}
 .garage #lab{width:auto}.garage #lab[open]{top:auto;bottom:12px;left:12px;right:12px;max-height:42%}}
 @media(max-height:480px){.garage #lab[open]{inset:12px 12px 12px auto;width:330px;max-height:none}}
